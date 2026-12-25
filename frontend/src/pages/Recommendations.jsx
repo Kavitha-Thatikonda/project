@@ -1,32 +1,27 @@
 import { useState } from "react";
-import ProductCard from "../components/ProductCard.jsx";
-
-const sample = [355908, 248676, 461686];
+import ProductList from "../components/ProductList.jsx";
+import { getRecommendations } from "../api/client.js";
 
 export default function Recommendations() {
   const [input, setInput] = useState("");
-  const [visitorId, setVisitorId] = useState("");
+  const [search, setSearch] = useState(null);
 
   function handleSubmit(e) {
     e.preventDefault();
-    setVisitorId(input);
+    setSearch({ id: input, time: Date.now() });
   }
 
   return (
     <main>
       <h1>Recommended for you</h1>
       <form onSubmit={handleSubmit}>
-        <input type="number" min="0" required placeholder="Visitor ID, e.g. 257597"
+        <input type="number" min="0" required aria-label="Visitor ID"
+          placeholder="Visitor ID, e.g. 257597"
           value={input} onChange={(e) => setInput(e.target.value)} />
         <button>Show recommendations</button>
       </form>
-      {visitorId && (
-        <>
-          <h2>Sample results for visitor {visitorId}</h2>
-          <div className="grid">
-            {sample.map((id) => <ProductCard key={id} product={{ itemid: id }} />)}
-          </div>
-        </>
+      {search && (
+        <ProductList key={search.time} load={() => getRecommendations(search.id)} />
       )}
     </main>
   );

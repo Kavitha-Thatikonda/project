@@ -1,14 +1,16 @@
-import ProductCard from "../components/ProductCard.jsx";
-
-const sample = [461686, 187946, 355908, 248676];
+import { Link } from "react-router-dom";
+import ProductList from "../components/ProductList.jsx";
+import { getPopular } from "../api/client.js";
 
 export default function Home() {
   return (
     <main>
       <h1>Popular products</h1>
-      <div className="grid">
-        {sample.map((id) => <ProductCard key={id} product={{ itemid: id }} />)}
-      </div>
+      <p>
+        New here? Start with what others like.{" "}
+        <Link to="/recommendations">Have a visitor ID? See your recommendations.</Link>
+      </p>
+      <ProductList load={getPopular} />
     </main>
   );
 }
