@@ -4,7 +4,9 @@ export default function ProductCard({ product }) {
   return (
     <Link className="card" to={`/products/${product.itemid}`}>
       <div className="image">No image</div>
-      <p>Product #{product.itemid}</p>
+      <strong>Product #{product.itemid}</strong>
+      {product.categoryid != null && <span>Category {product.categoryid}</span>}
+      {product.reason && <p className="reason">Why: {product.reason}</p>}
     </Link>
   );
 }
